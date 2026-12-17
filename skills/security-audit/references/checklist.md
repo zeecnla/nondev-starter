@@ -28,10 +28,10 @@ Grade: **A** means no 🔴 or 🟠 and few 🟡 · **B** means no 🔴, at most 
 - **Raw SQL:** string-built queries with user input are 🔴 (SQL injection). Parameterized or ORM queries are fine.
 
 ## 4. Secrets and keys
-- Search for hard-coded keys: patterns like `sk_live_`, `sk_test_`, `AKIA`, `AIza`, `ghp_`, `xox`, `-----BEGIN`, `eyJ` (JWTs), `postgres://user:pass@`, and `api_key = "…"`.
-- Look for env vars exposed to the browser: `NEXT_PUBLIC_*`, `VITE_*`, `REACT_APP_*`, `EXPO_PUBLIC_*`. Each must be safe to be public. Publishable or anon keys are OK; secret keys are 🔴.
-- `.env` files committed now or in **git history**: check with `git log --all --oneline -- .env .env.local .env.production`. A secret that's in history stays leaked even after deletion, so it needs rotation (🟠, or 🔴 if live).
-- Is `.gitignore` covering `.env*`?
+- Search for hard-coded keys in the formats of common providers: Stripe secret keys, AWS access keys, Google API keys, GitHub and Slack tokens, private key blocks, JSON web tokens, database addresses with a password in them, and any variable named like an API key that's set to a literal value.
+- Look for environment variables the framework exposes to the browser (most frameworks mark these with a public prefix). Each must be safe to be public. Publishable or anon keys are OK; secret keys are 🔴.
+- Local environment files committed now or anywhere in **git history**. A secret that's in history stays leaked even after deletion, so it needs rotation (🟠, or 🔴 if live).
+- Does the git ignore file cover local environment files?
 
 ## 5. Payments and webhooks
 - Are prices and amounts set on the **server**, never trusted from the browser?
@@ -60,7 +60,7 @@ Grade: **A** means no 🔴 or 🟠 and few 🟡 · **B** means no 🔴, at most 
 - Can users delete their data, if the app serves CA/EU users (CCPA/GDPR)? Note it; don't give a legal verdict.
 
 ## 9. Dependencies
-- Run `npm audit --omit=dev` / `pnpm audit` / `pip-audit` if available. Summarize the counts by severity and name the critical ones.
+- Use the project's own dependency vulnerability check if its tools already have one. Summarize the counts by severity and name the critical ones. If none is available, say "Not run".
 - Are there very old framework versions, or packages abandoned for 3+ years?
 
 ## 10. Admin and operations

@@ -9,12 +9,12 @@ The goal is a single page that the owner can read in 3 minutes. Afterwards they 
 
 ## How to find the connections
 Read the code; don't rely on the README alone.
-- **Env var names:** collect them from `.env.example`, `.env*` files (names only), `process.env.`, `import.meta.env.`, `os.environ` and `os.getenv`. Each one usually points to a service.
-- **SDKs in the dependency list:** for example stripe, @supabase, firebase, resend, sendgrid, nodemailer, twilio, openai, @anthropic-ai, aws-sdk, @vercel/*, prisma, mongoose, redis, posthog, sentry, clerk, auth0 and next-auth.
-- **Raw outgoing calls:** search for `fetch(`, `axios` and `requests.` to find hard-coded URLs, map tiles, public data APIs, CDNs and fonts.
+- **Environment variable names:** collect them from any example environment file, local environment files (names only, never values), and every place the code reads an environment variable. Each one usually points to a service.
+- **Service libraries in the dependency list:** for example libraries for payments (Stripe), databases and auth (Supabase, Firebase, Prisma, Redis), email and SMS (Resend, SendGrid, Twilio), AI providers, cloud storage, analytics and error tracking, and login providers.
+- **Raw outgoing calls:** find every place the code calls a web address directly: hard-coded URLs, map tiles, public data APIs, CDNs and fonts.
 - **Incoming calls:** webhook routes, cron jobs and scheduled functions.
 - **Hosting and DNS:** check deploy config files. If there are none, write "Not confirmed".
-- **Static files the app depends on:** PDFs, datasets and fonts that come from somewhere else and may need refreshing.
+- **Static files the app depends on:** PDFs, datasets and fonts that came from somewhere else and may need refreshing.
 
 ## What to write for each connection
 For each connection, ask: "If this service is down for an hour, what does a user see?" Trace it through the code. For example, "The checkout page shows an error; existing users can still log in." Say whether the app **fails gracefully** (shows a friendly message or uses a fallback) or **breaks** (a blank page, an error, or lost data), and cite the file that shows it.

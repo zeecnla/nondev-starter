@@ -11,7 +11,7 @@ Most changes need no doc update, and that's fine. Your job is to decide quickly,
 1. **If `docs/nondev/` doesn't exist**, offer to run `nondev-setup` instead and stop.
 2. **Find what changed.**
    - Read the `commit <sha>` in the header of `docs/nondev/README.md` (or any doc in the folder).
-   - Run `git log --oneline <sha>..HEAD` and `git diff --stat <sha>` to see the committed changes since then, and `git status --short` for uncommitted ones.
+   - Look at the commits made since then and which files they changed, plus any changes not yet committed.
    - Also use what happened in this conversation; it's the best source for *why*.
 3. **Decide per doc**, using the table below. Update only the docs whose trigger fired.
 
@@ -20,7 +20,7 @@ Most changes need no doc update, and that's fine. Your job is to decide quickly,
 | Fixed something that was broken for users | `incident-log.md` (new entry at top) |
 | Added, changed or removed a feature, service, pricing or access rule | `decision-log.md` (new entry at top) |
 | Added or removed an outside service, env var, webhook or integration, or changed what happens when one fails | `app-map.md` |
-| Changed install steps, runtime version, scripts, env vars, database setup or deploy | `run-from-zero.md` |
+| Changed setup steps, runtime version, scripts, environment variables, database setup or deploy | `run-from-zero.md` |
 | Added or changed an endpoint, page, auth, roles, database rules, secrets, payments, uploads or dependencies | `security-audit.md`. Re-check the affected areas with that skill's checklist. Update the inventory, add or close findings, and re-grade. If it's been more than 90 days or 50 commits since the last full audit, say so and offer a full re-audit. |
 | Only styling, copy, refactors, tests, or docs | No content changes. Still update the header line in `docs/nondev/README.md` to today and the current commit, so it's clear the docs were checked. Say "Docs are still accurate" in one line. |
 

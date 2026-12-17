@@ -30,9 +30,9 @@ Add it at the **top**, using the entry format in `template.md`:
 - **Revisit if:** the condition that would make this worth reconsidering. Optional, but valuable. For example: "Revisit if we pass 1,000 users/month (free tier limit)."
 
 ## Backfill (first setup only)
-1. Run `git log --reverse --date=short --format="%h %ad %s"`.
-2. Group commits into **features**, not one entry per commit. Each group should be something a customer would recognize, like "Added parcel search" or "Added downloadable PDF packets".
-3. Use `git show --stat` on key commits to name the affected files.
+1. Read the git history from oldest to newest: each commit's short hash, date and message.
+2. Group commits into **features**, not one entry per commit. Each group should be something a customer would recognize, like "Added parcel search" or "Added printable PDF packets".
+3. Look at which files key commits changed, to name the affected parts of the app.
 4. The *why* is usually missing from git. Mark it "Reason not recorded (reconstructed from git history)" unless the commit message, the README or the code comments say why.
 5. If the history is a single "initial commit" or empty, build the entries from the app's current features. Date them with today's date and mark them "Existed at first documentation".
 

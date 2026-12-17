@@ -11,10 +11,10 @@ The person you're helping probably isn't a developer. They built or paid for an 
 
 1. **Check for existing docs.** If `docs/nondev/` already exists, stop. Use the `nondev-sync` skill instead, and don't overwrite anything.
 2. **Learn the project** (read only, change nothing):
-   - Read the README, the package manifests (`package.json`, `requirements.txt`, `pyproject.toml`, `Gemfile`, `go.mod` and so on) and the lockfile names.
-   - Read the framework config, `.env.example` or any `.env*` file (variable **names** only), deploy config (`vercel.json`, `netlify.toml`, `Dockerfile`, `fly.toml`, `render.yaml`, `supabase/`, `firebase.json`) and CI files.
+   - Read the README, the dependency list files for the project's language, and which lock files exist.
+   - Read the framework config, any example environment file and local environment files (variable **names** only, never values), the hosting and deploy config, and any automated build or test config.
    - Find the routes and pages, API handlers, database schema and migrations, auth setup, and any outgoing calls (`fetch(`, SDK clients, webhook handlers).
-   - Read the git history with `git log --oneline --date=short --format="%h %ad %s"` (all of it if it's short).
+   - Read the git history: each commit's short hash, date and message (all of it if it's short).
 3. **Write the docs** by following each skill's instructions, in this order:
    - `app-map`, which writes `docs/nondev/app-map.md`.
    - `run-from-zero`, which writes `docs/nondev/run-from-zero.md`.
@@ -33,7 +33,7 @@ The person you're helping probably isn't a developer. They built or paid for an 
    - Anything you couldn't confirm and need them to tell you, such as who owns the hosting account or the monthly costs.
    - Offer to fill in those gaps now.
 
-**Offer the sync note.** Ask whether to add this section to the project's `CLAUDE.md` (create the file if missing). Add it only if they say yes, and add it only once:
+**Offer the sync note.** Ask whether to add this section to the project memory file that Claude Code reads at the start of every session in this project (create it at the project root if missing). Add it only if they say yes, and add it only once:
 
 ```markdown
 ## Owner docs (docs/nondev/)
@@ -50,6 +50,6 @@ Don't commit unless the user asks. Tell them the docs are in `docs/nondev/`.
 - **Don't guess.** If you can't confirm something from the code, write "Not confirmed: <what to check, and where>". The owner should be able to trust every unmarked sentence.
 - **Keep it short.** Prefer tables and checklists to paragraphs. A doc the owner never reads is useless.
 - **Use the standard header.** Put this as the first line under the title:
-  `Last updated: YYYY-MM-DD · commit <short sha from git rev-parse --short HEAD, or "uncommitted">`
+  `Last updated: YYYY-MM-DD · commit <short hash of the current commit, or "uncommitted">`
 - **Docs only.** These skills never change app code, config or data. The security audit reports problems; it doesn't fix them unless the user separately asks.
 - **Work on any stack.** That includes Next.js, React, Vue, Python, Rails, Supabase, Firebase, and no-code exports. Detect the stack from the files instead of assuming one.

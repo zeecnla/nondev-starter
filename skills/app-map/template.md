@@ -9,7 +9,7 @@ Last updated: YYYY-MM-DD · commit <sha>
 **Where it lives:** <URL, or "Not confirmed"> · **Built with:** <framework, in plain words>
 
 ## Connections
-| Service | What it's for | Settings it needs (names only) | If it goes down… | Fails gracefully? | Account owner | Cost/month |
+| Service | What it's for | Secret and config names it needs (names only) | If it goes down… | Fails gracefully? | Account owner | Cost/month |
 |---|---|---|---|---|---|---|
 | <e.g. Stripe> | <takes card payments> | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | <checkout shows an error; orders stop> | <No — `app/api/checkout/route.ts` throws> | <owner fills in> | <owner fills in> |
 

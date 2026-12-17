@@ -24,9 +24,9 @@ Add the new entry at the **top** of the list, using the entry format from `templ
 If the cause isn't certain, say so. "Likely cause" is fine; a confident wrong answer is not.
 
 ## Backfill (first setup only)
-1. Run `git log --date=short --format="%h %ad %s"` and pick out commits whose message suggests a fix to something that was live. Look for words like fix, bug, hotfix, revert, broken, crash, error, urgent, patch, "doesn't work" and oops.
+1. Read the git history (short hash, date and message of each commit) and pick out commits whose message suggests a fix to something that was live. Look for words like fix, bug, hotfix, revert, broken, crash, error, urgent, patch, "doesn't work" and oops.
 2. Group commits that fixed the same problem into one entry.
-3. For each entry, read the diff (`git show <sha> --stat`, then the relevant hunks) to write what broke and the fix.
+3. For each entry, read what the commit changed (the files first, then the relevant lines) to write what broke and the fix.
 4. Mark every backfilled entry with **(reconstructed from git history)** and leave "What users saw" as "Not confirmed" unless the commit message says.
 5. Keep it to the 15 most significant entries. If there's no clear incident, write one line: "No breaking bugs found in history as of <date>."
 
