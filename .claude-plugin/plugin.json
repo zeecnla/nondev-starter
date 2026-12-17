@@ -1,0 +1,8 @@
+{
+  "name": "nondev-starter",
+  "version": "0.1.0",
+  "description": "Plain-English living docs for apps built with AI: an app map (what it connects to and what breaks if one goes down), a run-from-zero setup guide, a breaking-bug log, a decision log, and a security audit. Written for non-developers, readable by the developer you hire later.",
+  "author": { "name": "zeecnla" },
+  "license": "MIT",
+  "keywords": ["documentation", "non-developers", "vibecoding", "security-audit", "onboarding"]
+}

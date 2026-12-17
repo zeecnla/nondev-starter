@@ -1,0 +1,16 @@
+{
+  "name": "nondev",
+  "owner": {
+    "name": "zeecnla"
+  },
+  "metadata": {
+    "description": "Plain-English living docs for apps built with AI, for non-developers."
+  },
+  "plugins": [
+    {
+      "name": "nondev-starter",
+      "source": "./",
+      "description": "Plain-English living docs for apps built with AI: app map, run-from-zero guide, incident log, decision log, security audit."
+    }
+  ]
+}
