@@ -23,7 +23,7 @@ They're saved in your project at `docs/nondev/`.
 - **Only writes docs.** It never changes your app's code. The security audit reports problems; it doesn't silently "fix" them.
 
 ## Use it
-Add nondev-starter from the Claude plugin directory, open your app's folder in Claude Code, and say:
+Open your app's folder in Claude Code and say:
 
 > **Document my app.**
 
@@ -32,14 +32,14 @@ That runs `nondev-setup`, which writes all five docs. After that, just talk norm
 | Say… | What happens |
 |---|---|
 | "What does my app connect to?" | Updates the app map |
-| "My laptop died, how do I set this up again?" | Updates the run-from-zero guide |
+| "My laptop died, how do I get my app running again?" | Updates the run-from-zero guide |
 | "Log this bug" (right after a fix) | Adds an incident entry |
 | "Write down why we added this" | Adds a decision entry |
 | "Is my app secure?" | Runs a fresh security audit |
 | "Sync the docs" | Updates only the docs your recent changes affect |
 
 ## Staying in sync
-On first setup, Claude offers to add a short "Owner docs" note to your project's instructions for Claude. The note asks Claude to check at the end of each change whether a doc needs updating, and to update only the ones that do. You can also say "sync the docs" at any time.
+The first time, Claude offers to add a short "Owner docs" note to your project's instructions for Claude. The note asks Claude to check at the end of each change whether a doc needs updating, and to update only the ones that do. You can also say "sync the docs" at any time.
 
 ## What this plugin does, reads and sends
 - **Nothing leaves your computer because of this plugin.** It contacts no servers and collects no data or analytics. Claude reads your project the way it normally does in your session.
