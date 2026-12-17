@@ -25,13 +25,20 @@ The person you're helping probably isn't a developer. They built or paid for an 
    Each skill has a `template.md` next to its SKILL.md. Use it for the structure.
 4. **Write `docs/nondev/README.md`**, the index. It holds:
    - One line per doc, saying what the doc answers. For example: "App map: what does my app depend on, and what breaks if something goes down?"
-   - A "How to keep these current" note: run `nondev-sync` after changes, or let the reminder hook prompt you.
+   - A "How to keep these current" note: say "sync the docs" after changes (the `nondev-sync` skill).
    - The standard header (see Golden rules).
 5. **Report back in plain English:**
    - The 3 most important things you learned about their app.
    - The top security findings, with their severity.
    - Anything you couldn't confirm and need them to tell you, such as who owns the hosting account or the monthly costs.
    - Offer to fill in those gaps now.
+
+**Offer the sync note.** Ask whether to add this section to the project's `CLAUDE.md` (create the file if missing). Add it only if they say yes, and add it only once:
+
+```markdown
+## Owner docs (docs/nondev/)
+After finishing a change, check whether it fixed a bug users saw, added/changed/removed a feature or service, changed setup or deploy steps, or touched endpoints, auth, keys, payments or dependencies. If so, use the nondev-sync skill to update only the affected docs in docs/nondev/. If not, don't mention the docs.
+```
 
 Don't commit unless the user asks. Tell them the docs are in `docs/nondev/`.
 
